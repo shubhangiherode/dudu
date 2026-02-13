@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Dheeraj ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+color:white;
+background:radial-gradient(circle at top,#ff4d6d,#c9184a,#7209b7);
+animation:bgPulse 8s infinite alternate;
+font-family:'Bungee', cursive;
+}
+
+@keyframes bgPulse{
+0%{filter:hue-rotate(0deg);}
+100%{filter:hue-rotate(20deg);}
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+/* TYPEWRITER */
+#typeText{
+font-size:clamp(22px,6vw,40px);
+white-space:nowrap;
+overflow:hidden;
+border-right:4px solid white;
+animation:blink 0.8s infinite;
+}
+
+@keyframes blink{
+50%{border-color:transparent;}
+}
+
+/* MAIN QUESTION */
+#question{
+display:none;
+font-size:clamp(30px,8vw,55px);
+text-shadow:0 0 20px pink,0 0 40px red,0 0 80px hotpink;
+animation:glow 1.5s infinite alternate;
+padding:20px;
+}
+
+@keyframes glow{
+from{transform:scale(1);}
+to{transform:scale(1.05);}
+}
+
+.buttons{
+margin-top:20px;
+position:relative;
+height:100px;
+}
+
+button{
+padding:16px 40px;
+font-size:18px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+position:absolute;
+transition:0.4s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+/* YES */
+#yesBtn{
+left:20%;
+background:linear-gradient(45deg,#ff006e,#ff9a9e);
+color:white;
+box-shadow:0 0 25px hotpink;
+}
+
+/* NO */
+#noBtn{
+right:20%;
+background:white;
+color:#ff006e;
+}
+
+/* Celebration */
+#celebration{
+display:none;
+font-size:clamp(35px,9vw,60px);
+text-shadow:0 0 30px red;
+animation:zoomIn 1s forwards;
+}
+
+@keyframes zoomIn{
+from{transform:scale(0);}
+to{transform:scale(1);}
+}
+
+/* Floating hearts */
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+to{transform:translateY(-110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<h2 id="typeText"></h2>
+
+<h1 id="question">DHEERAJ, WILL YOU BE MY VALENTINE?</h1>
+
+<div class="buttons">
+<button id="yesBtn">YES ❤️</button>
+<button id="noBtn">NO 😜</button>
+</div>
+
+<h1 id="celebration">I KNEW YOU LOVE ME 💖</h1>
+
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+
+<script>
+/* TYPEWRITER EFFECT */
+const text="Hey Dheeraj... I Have Something Special For You 💕";
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("typeText").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,80);
+}else{
+setTimeout(()=>{
+document.getElementById("typeText").style.display="none";
+document.getElementById("question").style.display="block";
+},1000);
+}
+}
+type();
+
+/* NO BUTTON ESCAPE */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+
+function moveNo(){
+const x=Math.random()*window.innerWidth*0.6;
+const y=Math.random()*window.innerHeight*0.6;
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+}
+
+/* YES CLICK */
+document.getElementById("yesBtn").onclick=function(){
+document.getElementById("question").style.display="none";
+document.querySelector(".buttons").style.display="none";
+document.getElementById("celebration").style.display="block";
+document.getElementById("music").play();
+
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerText="💖";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},200);
+
+startFireworks();
+};
+
+/* FIREWORKS */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function startFireworks(){
+setInterval(()=>{
+let x=Math.random()*canvas.width;
+let y=Math.random()*canvas.height/2;
+for(let i=0;i<50;i++){
+let angle=Math.random()*2*Math.PI;
+let speed=Math.random()*5;
+let dx=Math.cos(angle)*speed;
+let dy=Math.sin(angle)*speed;
+ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)";
+ctx.beginPath();
+ctx.arc(x,y,3,0,2*Math.PI);
+ctx.fill();
+}
+},500);
+}
+</script>
+
+</body>
+</html>
